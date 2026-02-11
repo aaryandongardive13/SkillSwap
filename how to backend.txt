@@ -1,0 +1,11 @@
+Navigate to the backend directory:
+1)cd e:/SkillSwap-main/backend
+Install the dependencies:
+2) npm install
+Test the MongoDB connection:
+3) node test-connection.js
+If the connection is successful, you'll see a message saying "MongoDB Connected Successfully!".
+Seed the database with initial skills data:
+4 )node seeder.js -i
+Start the backend server:
+ 5) npm run dev

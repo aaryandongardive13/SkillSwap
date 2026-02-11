@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/user-auth.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="index.html" class="logo">
+                    <span class="logo-text">Skill<span class="highlight">Swap</span></span>
+                </a>
+
+                <div class="nav-links">
+                    <a href="browse.html" class="nav-link">
+                        <i class="fas fa-search"></i> Browse Skills
+                    </a>
+                    <a href="find_tutor.html" class="nav-link">
+                        <i class="fas fa-chalkboard-teacher"></i> Find Tutors
+                    </a>
+                    <div class="dropdown">
+                        <button class="dropbtn">
+                            <i class="fas fa-compass"></i> Explore
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content">
+                            <a href="browse.html?category=academic">
+                                <i class="fas fa-book"></i> Academic Help
+                            </a>
+                            <a href="browse.html?category=projects">
+                                <i class="fas fa-project-diagram"></i> Project Help
+                            </a>
+                            <a href="browse.html?category=tutoring">
+                                <i class="fas fa-user-graduate"></i> Tutoring
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-auth">
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search skills...">
+                        <button class="search-btn">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="user-menu">
+                        <img src="https://media.istockphoto.com/id/1393750072/vector/flat-white-icon-man-for-web-design-silhouette-flat-illustration-vector-illustration-stock.jpg?s=612x612&w=0&k=20&c=s9hO4SpyvrDIfELozPpiB_WtzQV9KhoMUP9R9gVohoU=" alt="Profile" class="avatar">
+                        <div class="user-dropdown">
+                            <div class="profile-info">
+                                <div class="profile-email"></div>
+                                <div class="profile-status">Student</div>
+                            </div>
+                            <a href="dashboard.html" class="active">
+                                <i class="fas fa-columns"></i> Dashboard
+                            </a>
+                            <a href="profile.html">
+                                <i class="fas fa-user"></i> My Profile
+                            </a>
+                            <a href="messages.html">
+                                <i class="fas fa-envelope"></i> Messages
+                            </a>
+                            <a href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                            <hr>
+                            <a href="#" class="logout">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <h1><i class="fas fa-columns"></i> My Learning Dashboard</h1>
+            <div class="quick-actions">
+                <a href="find_tutor.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Book New Session
+                </a>
+                <a href="browse.html" class="btn btn-outline">
+                    <i class="fas fa-search"></i> Explore Skills
+                </a>
+            </div>
+            <div class="stats-overview">
+                <div class="stat-card">
+                    <i class="fas fa-graduation-cap"></i>
+                    <h3>Total Sessions</h3>
+                    <p id="total-sessions">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>Learning Hours</h3>
+                    <p id="learning-hours">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Average Rating</h3>
+                    <p id="avg-rating">0.0</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-content">
+            <section class="upcoming-sessions">
+                <h2>
+                    <i class="fas fa-calendar-alt"></i> Upcoming Sessions
+                </h2>
+                <div id="upcoming-sessions-list" class="sessions-grid">
+                    <!-- Sessions will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section class="past-sessions">
+                <h2>
+                    <i class="fas fa-history"></i> Past Sessions
+                    <div class="section-actions">
+                        <button class="btn btn-outline btn-sm" onclick="filterSessions('all')">
+                            <i class="fas fa-list"></i> All
+                        </button>
+                        <button class="btn btn-outline btn-sm" onclick="filterSessions('rated')">
+                            <i class="fas fa-star"></i> Rated
+                        </button>
+                        <button class="btn btn-outline btn-sm" onclick="filterSessions('unrated')">
+                            <i class="fas fa-star-half-alt"></i> Need Rating
+                        </button>
+                    </div>
+                </h2>
+                <div id="past-sessions-list" class="sessions-grid">
+                    <!-- Past sessions will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <section class="learning-progress">
+                <h2>
+                    <i class="fas fa-chart-line"></i> Learning Progress
+                    <div class="section-actions">
+                        <select id="progressTimeframe" class="select-sm" onchange="updateProgress()">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="year">This Year</option>
+                            <option value="all">All Time</option>
+                        </select>
+                    </div>
+                </h2>
+                <div class="progress-cards">
+                    <!-- Progress cards will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
